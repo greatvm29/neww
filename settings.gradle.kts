@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MusicConverter"
+rootProject.name = "PowerampRelay"
 include(":app")

@@ -1,8 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MusicConverter" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/crate_ink</item>
-        <item name="android:colorBackground">@color/crate_ink</item>
+    <style name="Theme.Relay" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/relay_bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>

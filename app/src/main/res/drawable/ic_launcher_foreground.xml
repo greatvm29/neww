@@ -4,33 +4,11 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- record -->
+    <!-- two forward chevrons: "relay" -->
     <path
-        android:fillColor="#1C1C26"
-        android:pathData="M54,54m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
+        android:fillColor="#FFA000"
+        android:pathData="M32,34 L52,54 L32,74 L40,74 L60,54 L40,34 Z" />
     <path
-        android:strokeColor="#33FFFFFF"
-        android:strokeWidth="0.8"
-        android:pathData="M54,54m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0" />
-    <path
-        android:strokeColor="#26FFFFFF"
-        android:strokeWidth="0.8"
-        android:pathData="M54,54m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0" />
-    <!-- amber label -->
-    <path
-        android:fillColor="#FFB547"
-        android:pathData="M54,54m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
-    <!-- spindle hole -->
-    <path
-        android:fillColor="#0A0A0F"
-        android:pathData="M54,54m-2.4,0a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0" />
-    <!-- tonearm -->
-    <path
-        android:strokeColor="#FF5C8A"
-        android:strokeWidth="3"
-        android:strokeLineCap="round"
-        android:pathData="M86,24L66,46" />
-    <path
-        android:fillColor="#FF5C8A"
-        android:pathData="M86,24m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+        android:fillColor="#FFD180"
+        android:pathData="M52,34 L72,54 L52,74 L60,74 L80,54 L60,34 Z" />
 </vector>
