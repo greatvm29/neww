@@ -1,0 +1,19 @@
+BUILD THE WINDOWS INSTALLER (NO NODE.JS REQUIRED ON YOUR PC)
+
+This project includes a GitHub Actions workflow that builds the installer on a hosted Windows machine.
+
+1. Sign in to GitHub and create a new repository. A private repository is fine.
+2. Upload the CONTENTS of this folder to the repository (including the hidden .github folder).
+   Make sure package.json is at the repository root, not inside another nested folder.
+3. Open the repository's Actions tab.
+4. Select "Build Windows installer" on the left.
+5. Click "Run workflow", then click the green "Run workflow" button.
+6. Wait for the workflow to finish successfully.
+7. Open the completed workflow run. Under Artifacts, download
+   "StudyEnvironment-Windows-Installer".
+8. Extract the downloaded artifact. It contains StudyEnvironment-Setup-1.0.0.exe.
+9. Run the installer on Windows.
+
+The build runs on GitHub's Windows runner. You do not need to install Node.js locally.
+
+If the workflow fails, open the failed run and share the error log. Do not run npm audit fix --force.

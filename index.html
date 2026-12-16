@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Environment</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="disclaimer" class="modal-backdrop hidden">
+  <div class="modal disclaimer-modal">
+    <div class="modal-mark">S</div><h1>Private study environment</h1>
+    <p>This is an offline personal simulation. Teacher profiles, conversations, notifications and assignments are fictional. Nothing is sent to your school or Microsoft Teams.</p>
+    <label class="checkline"><input type="checkbox" id="dontShow"> Don't show this again</label>
+    <button class="primary full" id="enterApp">Continue</button>
+  </div>
+</div>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark"><span></span><span></span><span></span><span></span></div><span>Teams</span></div>
+    <div class="top-search"><span class="search-icon">⌕</span><input id="globalSearch" placeholder="Search (Ctrl+K)" /><kbd>Ctrl K</kbd></div>
+    <div class="top-actions"><button class="icon-btn" title="Settings" id="settingsTop">⚙</button><div class="avatar self-avatar">S</div></div>
+  </header>
+  <div class="workspace">
+    <nav class="rail">
+      <button class="rail-item active" data-page="activity"><span class="rail-icon">◷</span><span>Activity</span></button>
+      <button class="rail-item" data-page="chat"><span class="rail-icon">▤</span><span>Chat</span></button>
+      <button class="rail-item" data-page="teams"><span class="rail-icon">▦</span><span>Teams</span></button>
+      <button class="rail-item" data-page="assignments"><span class="rail-icon">▣</span><span>Assignments</span></button>
+      <button class="rail-item" data-page="calendar"><span class="rail-icon">▦</span><span>Calendar</span></button>
+      <button class="rail-item" data-page="files"><span class="rail-icon">▱</span><span>Files</span></button>
+      <div class="rail-bottom"><button class="rail-item" data-page="settings"><span class="rail-icon">⚙</span><span>Settings</span></button></div>
+    </nav>
+    <aside class="sidebar" id="sidebar">
+      <div class="side-heading"><h2 id="sideTitle">Chat</h2><div><button class="small-icon" id="newChat" title="New chat">＋</button><button class="small-icon" title="More">···</button></div></div>
+      <div class="side-filter"><button class="filter active">Recent</button><button class="filter">Contacts</button><button class="filter">Channels</button></div>
+      <div class="side-search"><span>⌕</span><input id="sideSearch" placeholder="Search" /></div>
+      <div id="sideList" class="side-list"></div>
+    </aside>
+    <main class="main-panel" id="mainPanel"></main>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="renderer.js"></script>
+</body></html>
