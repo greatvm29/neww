@@ -10,6 +10,8 @@ val Context.prefs by preferencesDataStore("settings")
 val FIRST = intPreferencesKey("first")
 val MIN = intPreferencesKey("min")
 val MAX = intPreferencesKey("max")
+val FROM = intPreferencesKey("from")
+val TO = intPreferencesKey("to")
 
 @Entity
 data class Reflection(
@@ -18,7 +20,17 @@ data class Reflection(
     val question: String,
     val answer: String,
     val app: String,
-    val sessionMinutes: Int
+    val sessionMinutes: Int,
+    val content: String = ""
+)
+
+// AI interpretations live apart from the user's own words.
+@Entity
+data class Insight(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val time: Long = System.currentTimeMillis(),
+    val kind: String,
+    val text: String
 )
 
 @Dao
@@ -27,15 +39,20 @@ interface ReflectionDao {
     @Query("SELECT * FROM Reflection ORDER BY time DESC") fun all(): Flow<List<Reflection>>
     @Query("SELECT question FROM Reflection ORDER BY time DESC LIMIT 8") suspend fun recent(): List<String>
     @Delete suspend fun delete(r: Reflection)
+    @Query("SELECT * FROM Insight ORDER BY time DESC") fun insights(): Flow<List<Insight>>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun put(i: Insight)
+    @Delete suspend fun delete(i: Insight)
+    @Query("DELETE FROM Reflection") suspend fun clearReflections()
+    @Query("DELETE FROM Insight") suspend fun clearInsights()
 }
 
-@Database(entities = [Reflection::class], version = 1, exportSchema = false)
+@Database(entities = [Reflection::class, Insight::class], version = 2, exportSchema = false)
 abstract class Db : RoomDatabase() {
     abstract fun dao(): ReflectionDao
     companion object {
         @Volatile private var db: Db? = null
         fun get(c: Context) = db ?: synchronized(this) {
-            db ?: Room.databaseBuilder(c.applicationContext, Db::class.java, "diary").build().also { db = it }
+            db ?: Room.databaseBuilder(c.applicationContext, Db::class.java, "diary").addMigrations(UPGRADE).build().also { db = it }
         }
     }
 }
@@ -55,3 +72,10 @@ val QUESTIONS = listOf(
     "Who would disagree with something you just watched, and what is their best point?",
     "What from this session is worth remembering tomorrow? Explain it in your own words."
 )
+
+val UPGRADE = object : androidx.room.migration.Migration(1, 2) {
+    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE Reflection ADD COLUMN content TEXT NOT NULL DEFAULT ''")
+        db.execSQL("CREATE TABLE IF NOT EXISTS Insight (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, time INTEGER NOT NULL, kind TEXT NOT NULL, text TEXT NOT NULL)")
+    }
+}
